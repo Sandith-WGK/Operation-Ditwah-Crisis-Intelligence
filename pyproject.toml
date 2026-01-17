@@ -1,0 +1,71 @@
+[project]
+name = "operation-ditwah-crisis-intelligence"
+version = "0.1.0"
+description = "Mini Project 0 – Crisis Intelligence Pipeline for Post-Cyclone Ditwah (Sri Lanka)"
+readme = "README.md"
+requires-python = ">=3.11"
+
+dependencies = [
+    # Core runtime
+    "python-dotenv>=1.0.0",
+
+    # Data validation & contracts
+    "pydantic>=2.10.0",
+    "jsonschema>=4.21.0",
+
+    # Data processing & storage
+    "pandas>=2.2.0",
+    "openpyxl>=3.1.2",
+
+    # Progress & UX
+    "tqdm>=4.66.0",
+
+    # Token economics
+    "tiktoken>=0.8.0",
+
+    # LLM providers (prompt engineering focus)
+    "openai>=1.55.0",
+    "google-genai>=1.56.0",
+    "groq>=0.8.0",
+
+    # Prompt orchestration (light use)
+    "langchain>=0.3.0",
+    "langchain-openai>=0.2.0",
+    "langchain-google-genai>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "black>=23.12.0",
+    "flake8>=7.0.0",
+    "mypy>=1.8.0",
+    "pytest>=7.4.0",
+    "jupyter>=1.1.0",
+    "ipykernel>=6.29.0"
+]
+
+
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["pipeline*", "utils*"]
+exclude = ["logs*", "data*", "output*", "notebooks*"]
+
+[tool.black]
+line-length = 88
+target-version = ["py311"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]

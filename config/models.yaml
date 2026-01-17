@@ -1,0 +1,38 @@
+# Model Configuration for Prompt Engineering Essentials (Operation Ditwah)
+# Updated: January 2026
+
+# Model Tiers:
+# - general: Fast, cost-effective for high-volume tasks like news feed processing
+# - strong: High intelligence for complex schema validation (Pydantic)
+# - reason: Specialized for multi-step logic (CoT/ToT)
+
+openai:
+  general: gpt-4o-mini
+  strong: gpt-4o
+  reason: o3-mini  # Switch to o3 when available
+google:
+  # Using gemini-2.5-flash-lite across all tiers for Free-tier stability
+  # Features a 1M context window and low latency for real-time agents
+  general: gemini-2.5-flash #r news feed extraction
+  strong:  gemini-2.5-flash # Strong multimodal and schema formatting
+  reason:  gemini-2.5-flash-lite # Supports 'Thinking' steps for reasoning tasks
+
+groq:
+  # Llama 3.1 8B remains the ultra-fast standard for simple classification
+  general: llama-3.1-8b-instant  # Fast inference (~1000+ TPS)
+  
+  # UPGRADE: Llama 3.3 70B is the stable replacement for decommissioned models
+  # Best for complex reasoning and tool use on Groq
+  strong:  llama-3.3-70b-versatile # PhD-level multilingual intelligence
+  reason:  llama-3.3-70b-versatile # Highest performance for CoT/ToT strategies
+
+# Context Window Reference (Early 2026 Standards)
+# Google Gemini 2.5 Flash-Lite: 1M tokens (Best for batch PDF processing)
+# Groq Llama 3.3 70B: 128K tokens (Ideal for long-horizon agentic tasks)
+# Groq Llama 3.1 8B: 128K tokens
+
+# Cost Reference (Free Tier Usage)
+# Google: Free of charge for limited RPD (Requests Per Day)
+# Groq: High speed with daily token limits; monitor for Part 5 tasks
+# NOTE: 70B model is optional and may be rate-limited on free tier.
+# The pipeline gracefully falls back to 8B models if unavailable.
